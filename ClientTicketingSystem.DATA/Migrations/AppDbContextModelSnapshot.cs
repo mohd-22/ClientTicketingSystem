@@ -287,7 +287,7 @@ namespace ClientTicketingSystem.DATA.Migrations
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             Address = "Amman, Jordan",
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            CreatedDate = new DateTime(2026, 5, 12, 3, 14, 52, 39, DateTimeKind.Local).AddTicks(8674),
+                            CreatedDate = new DateTime(2026, 5, 17, 0, 5, 19, 853, DateTimeKind.Local).AddTicks(5256),
                             DateOfBirth = new DateTime(1995, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "admin@supporthub.com",
                             FullName = "Moahmmed Alassi",
@@ -334,7 +334,7 @@ namespace ClientTicketingSystem.DATA.Migrations
             modelBuilder.Entity("ClientTicketingSystem.CORE.Models.ProductModule", b =>
                 {
                     b.HasOne("ClientTicketingSystem.CORE.Models.Product", "Product")
-                        .WithMany("Modules")
+                        .WithMany("ProductModules")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -372,7 +372,7 @@ namespace ClientTicketingSystem.DATA.Migrations
 
             modelBuilder.Entity("ClientTicketingSystem.CORE.Models.Product", b =>
                 {
-                    b.Navigation("Modules");
+                    b.Navigation("ProductModules");
 
                     b.Navigation("Tickets");
                 });

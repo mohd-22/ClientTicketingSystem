@@ -24,7 +24,7 @@ public class AuthService : IAuthService
     }
     public async Task<ApiResponse<string>> LoginAsync(LoginDto request)
     {
-        var user = await _unitOfWork.Users.FindAsync(u => u.UserName == request.EmailOrUsername);
+        var user = await _unitOfWork.Users.FindAsync(u => u.UserName == request.EmailOrUsername || u.Email == request.EmailOrUsername);
 
         if (user == null)
             return new ApiResponse<string>
@@ -41,7 +41,7 @@ public class AuthService : IAuthService
                 Message = "Invalid password",
                 StatusCode = 401
             };
-        var Cheakuser = await _unitOfWork.Users.FindAsync(u => u.UserName == request.EmailOrUsername);
+        var Cheakuser = await _unitOfWork.Users.FindAsync(u => u.UserName == request.EmailOrUsername || u.Email == request.EmailOrUsername);
 
         if (Cheakuser != null && !Cheakuser.IsActive)
         {
