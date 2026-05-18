@@ -1,5 +1,6 @@
 ﻿using ClientTicketingSystem.Application.Dtos;
 using ClientTicketingSystem.Application.Helpers;
+using ClientTicketingSystem.Core.Dtos;
 using Microsoft.EntityFrameworkCore.ValueGeneration;
 
 namespace ClientTicketingSystem.Application.Services.Interfaces;

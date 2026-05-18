@@ -1,4 +1,6 @@
-﻿using ClientTicketingSystem.DATA.Data;
+﻿using ClientTicketingSystem.CORE.Specifications;
+using ClientTicketingSystem.DATA.Data;
+using ClientTicketingSystem.DATA.Specification;
 using Microsoft.EntityFrameworkCore;
 using SupportHub.DATA.Repositories.Interfaces;
 using System.Linq.Expressions;
@@ -21,12 +23,9 @@ public class GenericRepository <T>: IGenericRepository <T> where T : class
             .Where(match)
             .ToListAsync();
     }
-    public async Task<int> CountAsync(Expression<Func<T, bool>>? criteria = null)
+    public async Task<int> CountAsync(ISpecification<T> spec)
     {
-        if (criteria != null)
-            return await _context.Set<T>().CountAsync(criteria);
-
-        return await _context.Set<T>().CountAsync();
+        return await ApplySpecification(spec).CountAsync();
     }
     public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate)
     {
@@ -62,5 +61,15 @@ public class GenericRepository <T>: IGenericRepository <T> where T : class
     {
         _context.Set<T>().Update(entity);
         return entity;
+    }
+
+    public async Task<IReadOnlyList<T>> ListWithSpecAsync(ISpecification<T> spec)
+    {
+        return await ApplySpecification(spec).ToListAsync();
+    }
+
+    private IQueryable<T> ApplySpecification(ISpecification<T> spec)
+    {
+        return SpecificationEvaluator<T>.GetQuery(_context.Set<T>().AsQueryable(), spec);
     }
 }

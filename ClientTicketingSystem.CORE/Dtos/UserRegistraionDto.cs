@@ -1,6 +1,6 @@
 ﻿using ClientTicketingSystem.CORE.Models.Enums;
 
-namespace ClientTicketingSystem.Application.Dtos;
+namespace ClientTicketingSystem.Core.Dtos;
 
 public class UserRegistraionDto
 {

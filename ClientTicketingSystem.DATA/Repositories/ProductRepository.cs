@@ -1,7 +1,10 @@
-﻿using ClientTicketingSystem.CORE.Models;
+﻿using ClientTicketingSystem.Application.Dtos;
+using ClientTicketingSystem.CORE.Models;
 using ClientTicketingSystem.DATA.Data;
 using Microsoft.EntityFrameworkCore;
 using SupportHub.DATA.Repositories.Interfaces;
+using ClientTicketingSystem.DATA.Specification;
+using ClientTicketingSystem.CORE.Specifications;
 
 namespace SupportHub.DATA.Repositories;
 public class ProductRepository : GenericRepository<Product>,IProductRepository
@@ -13,5 +16,18 @@ public class ProductRepository : GenericRepository<Product>,IProductRepository
         .Include(c => c.ProductModules)
         .FirstOrDefaultAsync(c => c.Id == id))!;
     }
+    public async Task<List<ProductWithCountDto>> GetProductsWithModulesCountAsync(ISpecification<Product> spec)
+    {
+        var query = SpecificationEvaluator<Product>.GetQuery(_context.Products.AsQueryable(), spec);
 
+        return await query
+            .Select(p => new ProductWithCountDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                ModulesCount = p.ProductModules!.Count()
+            })
+            .ToListAsync();
+    }
 }

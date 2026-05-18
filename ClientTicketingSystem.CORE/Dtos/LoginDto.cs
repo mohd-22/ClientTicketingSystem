@@ -1,4 +1,4 @@
-﻿namespace ClientTicketingSystem.Application.Dtos;
+﻿namespace ClientTicketingSystem.Core.Dtos;
 public class LoginDto
 {
     public string EmailOrUsername { get; set; } = string.Empty;
