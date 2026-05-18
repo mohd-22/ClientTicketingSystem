@@ -1,4 +1,4 @@
-﻿namespace ClientTicketingSystem.Core.Dtos;
+﻿namespace ClientTicketingSystem.CORE.Dtos.ProductDtos;
 public class ProductDto
 {
     public Guid Id { get; set; }

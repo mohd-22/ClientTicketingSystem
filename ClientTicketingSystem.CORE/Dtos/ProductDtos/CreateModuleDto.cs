@@ -1,4 +1,4 @@
-﻿namespace ClientTicketingSystem.CORE.Dtos;
+﻿namespace ClientTicketingSystem.CORE.Dtos.ProductDtos;
 public class CreateModuleDto
 {
     public string Name { get; set; } = string.Empty;

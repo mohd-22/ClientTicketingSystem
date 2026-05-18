@@ -7,7 +7,7 @@ public class Ticket : BaseEntity
     public string Description { get; set; } = string.Empty;
     public Guid ClientId { get; set; }
     public User? Client { get; set; }
-    public Guid? AssignedTo { get; set; }
+    public Guid? AssignedEmpId { get; set; }
     public User? AssignedUser { get; set; }
     public bool IsFixed { get; set; } = false;
     public Guid ProductMoudleId { get; set; }

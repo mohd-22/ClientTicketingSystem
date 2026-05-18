@@ -1,7 +1,6 @@
-﻿using ClientTicketingSystem.Application.Dtos;
-using ClientTicketingSystem.Application.Helpers;
-using ClientTicketingSystem.Core.Dtos;
+﻿using ClientTicketingSystem.Application.Helpers;
 using ClientTicketingSystem.CORE.Dtos;
+using ClientTicketingSystem.CORE.Dtos.ProductDtos;
 
 namespace ClientTicketingSystem.Application.Services.Interfaces;
 public interface IProductService

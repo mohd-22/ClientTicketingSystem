@@ -52,6 +52,7 @@ try
     builder.Services.AddScoped<IAuthService, AuthService>();
     builder.Services.AddScoped<IProductService, ProductService>();
     builder.Services.AddScoped<IProductModuleService, ProductModuleService>();
+    builder.Services.AddScoped<IUserService, UserService>();
 
     builder.Services.AddCors(options =>
     {

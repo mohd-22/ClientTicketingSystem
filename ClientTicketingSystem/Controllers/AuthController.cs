@@ -1,5 +1,4 @@
-﻿using ClientTicketingSystem.Application.Dtos;
-using ClientTicketingSystem.Application.Services.Interfaces;
+﻿using ClientTicketingSystem.Application.Services.Interfaces;
 using ClientTicketingSystem.Core.Dtos;
 using Microsoft.AspNetCore.Mvc;
 

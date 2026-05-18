@@ -29,7 +29,7 @@ public class AppDbContext : DbContext
 
             b.HasOne(t => t.AssignedUser)
              .WithMany(u => u.TicketsAssigned)
-             .HasForeignKey(t => t.AssignedTo)
+             .HasForeignKey(t => t.AssignedEmpId)
                   .OnDelete(DeleteBehavior.Restrict);
 
 

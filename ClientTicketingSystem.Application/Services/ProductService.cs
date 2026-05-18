@@ -1,8 +1,7 @@
-﻿using ClientTicketingSystem.Application.Dtos;
-using ClientTicketingSystem.Application.Helpers;
+﻿using ClientTicketingSystem.Application.Helpers;
 using ClientTicketingSystem.Application.Services.Interfaces;
-using ClientTicketingSystem.Core.Dtos;
 using ClientTicketingSystem.CORE.Dtos;
+using ClientTicketingSystem.CORE.Dtos.ProductDtos;
 using ClientTicketingSystem.CORE.Models;
 using ClientTicketingSystem.CORE.Models.Enums;
 using ClientTicketingSystem.CORE.Specifications;

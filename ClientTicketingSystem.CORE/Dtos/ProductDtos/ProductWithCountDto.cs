@@ -1,5 +1,4 @@
-﻿
-namespace ClientTicketingSystem.Application.Dtos
+﻿namespace ClientTicketingSystem.CORE.Dtos.ProductDtos
 {
     public class ProductWithCountDto
     {

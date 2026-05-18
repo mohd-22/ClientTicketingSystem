@@ -1,4 +1,4 @@
-﻿using ClientTicketingSystem.Application.Dtos;
+﻿using ClientTicketingSystem.CORE.Dtos.ProductDtos;
 using ClientTicketingSystem.CORE.Models;
 using ClientTicketingSystem.CORE.Specifications;
 namespace SupportHub.DATA.Repositories.Interfaces

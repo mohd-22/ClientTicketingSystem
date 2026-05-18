@@ -1,10 +1,10 @@
-﻿using ClientTicketingSystem.Application.Dtos;
-using ClientTicketingSystem.CORE.Models;
+﻿using ClientTicketingSystem.CORE.Models;
 using ClientTicketingSystem.DATA.Data;
 using Microsoft.EntityFrameworkCore;
 using SupportHub.DATA.Repositories.Interfaces;
 using ClientTicketingSystem.DATA.Specification;
 using ClientTicketingSystem.CORE.Specifications;
+using ClientTicketingSystem.CORE.Dtos.ProductDtos;
 
 namespace SupportHub.DATA.Repositories;
 public class ProductRepository : GenericRepository<Product>,IProductRepository

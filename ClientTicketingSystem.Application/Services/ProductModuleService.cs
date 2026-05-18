@@ -1,7 +1,7 @@
 ﻿using ClientTicketingSystem.Application.Helpers;
 using ClientTicketingSystem.Application.Services.Interfaces;
-using ClientTicketingSystem.Core.Dtos;
 using ClientTicketingSystem.CORE.Dtos;
+using ClientTicketingSystem.CORE.Dtos.ProductDtos;
 using ClientTicketingSystem.CORE.Models;
 using ClientTicketingSystem.CORE.Specifications;
 using Microsoft.Extensions.Logging;
