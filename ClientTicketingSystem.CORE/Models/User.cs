@@ -14,6 +14,7 @@ public class User : BaseEntity
     public bool IsActive { get; set; } = true;
     public DateTime DateOfBirth { get; set; }
     public Sex Gender {  get; set; }
+    public DateTime? LastLogin { get; set; }
     public ICollection<Ticket>? TicketsCreated { get; set; }
     public ICollection<Ticket>? TicketsAssigned { get; set; }
     public ICollection<Comment>? Comments { get; set; }

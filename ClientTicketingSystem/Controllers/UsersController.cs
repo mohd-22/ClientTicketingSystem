@@ -1,8 +1,10 @@
 using ClientTicketingSystem.Application.Services.Interfaces;
 using ClientTicketingSystem.Core.Dtos;
+using ClientTicketingSystem.CORE.Dtos;
 using ClientTicketingSystem.CORE.Models.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace ClientTicketingSystem.API.Controllers;
 
@@ -71,10 +73,29 @@ public class UsersController : ControllerBase
     [HttpPost("AddEmployee")]   
     public async Task<ActionResult> AddEmployee(UserRegistraionDto userRegistraionDto)
     {
-        //_logger.LogInformation("Add Employee requested for {UserId}", id);
-        var result = await _userService.CreateUserAsync(userRegistraionDto);
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!Guid.TryParse(userId, out Guid userGuid))
+
+        {
+
+            _logger.LogWarning("CreateProduct rejected: invalid or missing user id claim");
+
+            return Unauthorized();
+
+        }
+        _logger.LogInformation("Add Employee requested for {UserId}", userGuid);
+        var result = await _userService.CreateUserAsync(userRegistraionDto, userGuid);
         return StatusCode(result.StatusCode, result);
     }
 
+    [HttpPut("{id}")] 
+    public async Task<IActionResult> UpdateUser(Guid id, [FromBody] UpdateUserDto dto)
+    {
+       
+        _logger.LogInformation("UpdateUser requested for {UserId}", id);
+        var result = await _userService.UpdtaeUserAsync(dto,id);
+        return StatusCode(result.StatusCode, result);
+    }
 
 }

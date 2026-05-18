@@ -24,4 +24,6 @@ public class UserDto
     public DateTime DateOfBirth { get; set; }
 
     public Sex Gender { get; set; }
+    public DateTime? CreatedAt { get; set; }
+    public DateTime? LastLogin { get; set; }
 }

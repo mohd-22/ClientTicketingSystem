@@ -165,7 +165,7 @@ namespace ClientTicketingSystem.DATA.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("AssignedTo")
+                    b.Property<Guid?>("AssignedEmpId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ClientId")
@@ -208,7 +208,7 @@ namespace ClientTicketingSystem.DATA.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AssignedTo");
+                    b.HasIndex("AssignedEmpId");
 
                     b.HasIndex("ClientId");
 
@@ -260,6 +260,9 @@ namespace ClientTicketingSystem.DATA.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<DateTime?>("LastLogin")
+                        .HasColumnType("datetime2");
+
                     b.Property<Guid?>("LastUpdatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -287,7 +290,7 @@ namespace ClientTicketingSystem.DATA.Migrations
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             Address = "Amman, Jordan",
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            CreatedDate = new DateTime(2026, 5, 17, 0, 5, 19, 853, DateTimeKind.Local).AddTicks(5256),
+                            CreatedDate = new DateTime(2026, 5, 18, 17, 13, 26, 103, DateTimeKind.Local).AddTicks(7643),
                             DateOfBirth = new DateTime(1995, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "admin@supporthub.com",
                             FullName = "Moahmmed Alassi",
@@ -346,7 +349,7 @@ namespace ClientTicketingSystem.DATA.Migrations
                 {
                     b.HasOne("ClientTicketingSystem.CORE.Models.User", "AssignedUser")
                         .WithMany("TicketsAssigned")
-                        .HasForeignKey("AssignedTo")
+                        .HasForeignKey("AssignedEmpId")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("ClientTicketingSystem.CORE.Models.User", "Client")

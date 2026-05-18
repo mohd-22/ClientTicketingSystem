@@ -40,7 +40,7 @@ public class AuthService : IAuthService
                 {
                     Success = false,
                     Message = "User not found",
-                    StatusCode = 404
+                    StatusCode = 401
                 };
             }
 
@@ -63,11 +63,15 @@ public class AuthService : IAuthService
                 {
                     Success = false,
                     Message = "User is not active",
-                    StatusCode = 401
+                    StatusCode = 400
                 };
             }
 
             _logger.LogInformation("User {UserId} authenticated successfully", user.Id);
+            user.LastLogin = DateTime.UtcNow;
+            _logger.LogInformation("User {UserId} logged in at {LoginTime}", user.Id, user.LastLogin);
+            _unitOfWork.Users.Update(user);
+            await _unitOfWork.CompleteAsync();
             return new ApiResponse<string>
             {
                 Success = true,

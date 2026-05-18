@@ -9,6 +9,7 @@ using SupportHub.DATA.Repositories;
 using SupportHub.DATA.Repositories.Interfaces;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json.Serialization;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
@@ -19,6 +20,11 @@ try
     Log.Information("Starting Client Ticketing System API");
 
     var builder = WebApplication.CreateBuilder(args);
+    builder.Services.AddControllers()
+        .AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        });
 
     builder.Host.UseSerilog((context, services, configuration) => configuration
         .ReadFrom.Configuration(context.Configuration)

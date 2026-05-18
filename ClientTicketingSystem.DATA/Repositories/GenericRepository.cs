@@ -59,6 +59,7 @@ public class GenericRepository <T>: IGenericRepository <T> where T : class
     }
     public T Update(T entity)
     {
+        
         _context.Set<T>().Update(entity);
         return entity;
     }

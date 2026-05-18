@@ -132,6 +132,9 @@ public class UserService : IUserService
         Gender = user.Gender,
         Role = user.Role,
         IsActive = user.IsActive
+        ,
+        CreatedAt = user.CreatedDate,
+        LastLogin = user.LastLogin
     };
     public async Task<ApiResponse<UserDto>> GetUserByIdAsync(Guid id)
     {
@@ -146,7 +149,7 @@ public class UserService : IUserService
 
         return new ApiResponse<UserDto> { Data = userDto, Message = "User Retrieved Succesfully", Success = true, StatusCode = 200 };
     }
-    public async Task<ApiResponse<UserRegistraionDto>> CreateUserAsync(UserRegistraionDto request)
+    public async Task<ApiResponse<UserRegistraionDto>> CreateUserAsync(UserRegistraionDto request, Guid UserId)
     {
         if (await _unitOfWork.Users.AnyAsync(u => u.UserName == request.UserName))
         {
@@ -188,7 +191,8 @@ public class UserService : IUserService
             DateOfBirth = request.DateOfBirth,
             Role = UserRole.Employee,
             Gender = request.Gender,
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.UtcNow,
+            CreatedBy = UserId
         };
         user.HashedPassword = new PasswordHasher<User>().HashPassword(user, request.Password);
 
@@ -196,7 +200,33 @@ public class UserService : IUserService
         await _unitOfWork.CompleteAsync();
         return new ApiResponse<UserRegistraionDto> { Data = request, Message = "User Created succesfully", Success = true, StatusCode = 200 };
     }
+    public async Task<ApiResponse<bool>> UpdtaeUserAsync(UpdateUserDto request, Guid id)
+    {
+        var user = await _unitOfWork.Users.GetByIdAsync(id);
+        if (user == null) return new ApiResponse<bool> { Data = false, Message = "User Not found", Success = false, StatusCode = 404 };
+        var cheakPhone = await _unitOfWork.Users.AnyAsync(u => u.PhoneNumber == request.PhoneNumber && u.Id != id);
 
+        if (cheakPhone) return new ApiResponse<bool> { Data = false, Message = "Phone number already exists", Success = false, StatusCode = 400 };
+        try
+        {
+            user.FullName = request.FullName;
+            user.PhoneNumber = request.PhoneNumber;
+            user.Address = request.Address;
+            user.DateOfBirth = request.DateOfBirth;
+            user.Gender = request.Gender;
+            _logger.LogInformation("Updating user with ID {UserId}", id);
+            _unitOfWork.Users.Update(user);
+            await _unitOfWork.CompleteAsync();
+            _logger.LogInformation("User with ID {UserId} updated successfully", id);
+            return new ApiResponse<bool> { Data = true, Message = "User Updated Successfully", Success = true, StatusCode = 200 };
+
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error updating user with ID {UserId}", id);
+            return new ApiResponse<bool> { Data = false, Message = "An error occurred while updating the user", Success = false, StatusCode = 500 };
+        }
+    }
 
 }
 
